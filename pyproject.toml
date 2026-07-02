@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nash-eval"
+version = "0.1.0"
+description = "NASH: Numerically Aware Scoring Heuristic for robust semantic similarity"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "bert-score>=0.3.13",
+  "sentence-transformers>=3.0.0",
+  "torch>=2.1.0",
+  "transformers>=4.44.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+model = [
+  "bert-score>=0.3.13",
+  "sentence-transformers>=3.0.0",
+  "torch>=2.1.0",
+  "transformers>=4.44.0",
+]
+eval = [
+  "bert-score>=0.3.13",
+  "numpy>=1.26.0",
+  "scipy>=1.11.0",
+  "tqdm>=4.66.0",
+  "transformers>=4.44.0",
+]
+web = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+]
+
+[project.scripts]
+nash-eval = "nash_eval.cli:main"
+nash-score = "nash.cli.score:main"
+nash-demo = "nash.cli.score:open_public_demo"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nash_eval = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
